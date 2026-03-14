@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load django_tables2 %}
+{% block title %}Task Overview{% endblock %}
+
+{% block content %}
+
+<h1>Task Entry</h1>
+
+<form method="POST">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+
+<div style="height: 40px;"></div>
+
+<h1>Tasks</h1>
+<form method="post" action="{% url 'mark_complete' %}">
+    {% csrf_token %}
+    {% render_table table %}
+    <div>
+      <button type="submit" name="action" value="complete" class="btn btn-success">Mark as Complete</button>
+    </div>
+</form>
+{% endblock %}

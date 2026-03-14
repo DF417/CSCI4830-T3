@@ -1,0 +1,21 @@
+asgiref==3.11.1
+beautifulsoup4==4.14.3
+certifi==2026.1.4
+charset-normalizer==3.4.4
+Django==5.2.11
+django-extensions==4.1
+django-filter==25.2
+django-tables2==2.8.0
+filelock==3.20.3
+gdown==5.2.1
+gunicorn==25.0.2
+idna==3.11
+packaging @ file:///home/task_176104885106445/conda-bld/packaging_1761049078006/work
+PySocks==1.7.1
+python-dotenv==1.2.2
+requests==2.32.5
+soupsieve==2.8.3
+sqlparse==0.5.5
+tqdm==4.67.3
+typing_extensions==4.15.0
+urllib3==2.6.3

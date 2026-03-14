@@ -1,6 +1,29 @@
-<h1>Edit Task</h1>
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Update</button>
+{% extends 'base.html' %}
+{% load django_tables2 %}
+{% block title %}Task Search{% endblock %}
+{% block content %}
+
+<h1>Search</h1>
+<form method="get" action="{% url 'task_edit' %}">
+    <div>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" value="{{ name_query }}" />
+
+      <label for="effort">Effort:</label>
+      <input type="number" placeholder="0-10" min="0" max="10" id="effort" name="effort" value="{{ effort_query }}" />
+      
+      <label for="due_date">Due Date:</label>
+      <input type="date" id="due_date" name="due_date" value="{{ date_query }}" />
+      <button type="submit">Search</button>
+    </div>
 </form>
+<form method="post" action="{% url 'bulk_edit' %}">
+    {% csrf_token %}
+    {% render_table table %}
+    <div>
+      <button type="submit" name="action" value="complete" class="btn btn-success">Mark as Incomplete</button>
+      <button type="submit" name="action" value="delete" class="btn btn-danger">Delete Selected</button>
+    </div>
+</form>
+
+{% endblock %}

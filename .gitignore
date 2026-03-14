@@ -4,3 +4,5 @@ db.sqlite3
 .env
 media/
 staticfiles/
+sites-available-djangoproject*
+gunicorn.service*
