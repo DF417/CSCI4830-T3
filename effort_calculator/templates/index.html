@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to the Effort Calculator</title>
+  </head>
+  <body>
+    <div>
+      <h1>Welcome</h1>
+      <p>
+        Create a task list that considers cognitive load and effort
+      </p>
+      <p>This application allows you to:</p>
+      <ul>
+        <li>Capture tasks and due dates to reduce forgotten deadlines.</li>
+        <li>Quantify task effort and urgency.</li>
+        <li>Curate task menus to balance workload.</li>
+        <li>Provide timers and visual time tracking to reduce procrastination.</li>
+      </ul>
+      <p>Click below to get started:</p>
+      <a href="{% url 'task_list' %}">Go to Task List</a>
+    </div>
+  </body>
+</html>

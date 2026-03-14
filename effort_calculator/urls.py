@@ -1,0 +1,9 @@
+from django.urls import path
+from effort_calculator import views
+
+urlpatterns = [
+    path('', views.front_page, name='front_page'),
+    path('task_list/', views.task_list, name='task_list'),
+    path('task/edit/<int:task_id>/', views.edit_task, name='edit_task'),
+    path('task/delete/<int:task_id>/', views.delete_task, name='delete_task'),
+]
