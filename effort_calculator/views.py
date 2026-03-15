@@ -36,12 +36,17 @@ def task_overview(request):
 def task_list(request):
     # your todo list
     tasks = Tasks.objects.all()
-    tasks = tasks.filter(active=True)
+    normal_tasks = tasks.filter(active=True)
 
-    table = TodoTable(tasks)
+    # priority_tasks = tasks.filter(urgency__gte=4.5) # urgency is not usable
+    # normal_tasks = tasks.filter(urgency__lt=4.5)   # remove priority from normal tasks
 
-    RequestConfig(request, paginate={"per_page": 20}).configure(table)
-    return render(request, 'task_list.html', {'table': table})
+    # priority_table = TodoTable(priority_tasks)
+    normal_table = TodoTable(normal_tasks)
+
+    RequestConfig(request, paginate={"per_page": 20}).configure(normal_table)
+    # RequestConfig(request, paginate={"per_page": 20}).configure(priority_table)
+    return render(request, 'task_list.html', {'normal_table': normal_table})
 
 def task_edit(request):
 # search and edit

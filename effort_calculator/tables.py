@@ -2,7 +2,6 @@ import django_tables2 as tables
 from .models import Tasks
 
 class TasksTable(tables.Table):
-    selection = tables.CheckBoxColumn(accessor="pk") # checkboxes
     pretty_duration = tables.Column(verbose_name="Duration", orderable=False,)
     time_left = tables.Column(verbose_name="Time Left", orderable=False,)
     
@@ -19,16 +18,16 @@ class TasksTable(tables.Table):
     class Meta:
         model = Tasks
         template_name = "django_tables2/bootstrap5.html"
-        fields = ("selection", "active", "name", "effort", "importance", "pretty_duration", "urgency", "time_left",)
+        fields = ("active", "name", "effort", "importance", "pretty_duration", "urgency", "time_left",)
 
 class TodoTable(tables.Table):
     selection = tables.CheckBoxColumn(accessor="pk") # checkboxes
-    
+    pretty_duration = tables.Column(verbose_name="Duration")
     class Meta:
         orderable=False
         model = Tasks
         template_name = "django_tables2/bootstrap5.html"
-        fields = ("selection", "active", "id", "name", "effort", "due_date", "due_time", "importance", "estimated_duration",)
+        fields = ("selection", "active", "name", "effort", "due_date", "due_time", "importance", "pretty_duration",)
 
 class EditTable(tables.Table):
     selection = tables.CheckBoxColumn(accessor="pk") # checkboxes

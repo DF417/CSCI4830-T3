@@ -1,9 +1,16 @@
 from django.db import models
+from django.db.models import F
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.utils import timezone
 from datetime import date, timedelta, datetime, time
 
+class AnnotationManager(models.QuerySet):
+    def testme(self):
+        return self.annotate(fake_attribute=F('importance')+F('effort'))
+    
 class Tasks(models.Model):
+    objects = AnnotationManager.as_manager()    # links manager
+
     CHOICES = [
         (1, 'Low'),
         (2, 'Medium-Low'),

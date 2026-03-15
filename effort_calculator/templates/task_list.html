@@ -7,7 +7,7 @@
 <h1>To-Do Today:</h1>
 <form method="post" action="{% url 'mark_complete' %}">
     {% csrf_token %}
-    {% render_table table %}
+    {% render_table normal_table %}
     <div>
       <button type="submit" name="action" value="complete" class="btn btn-success">Mark as Complete</button>
     </div>
