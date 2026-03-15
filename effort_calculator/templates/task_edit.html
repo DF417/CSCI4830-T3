@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load django_tables2 %}
-{% block title %}Task Search{% endblock %}
+{% block title %}Task Search and Edit{% endblock %}
 {% block content %}
 
 <h1>Search</h1>
@@ -21,7 +21,8 @@
     {% csrf_token %}
     {% render_table table %}
     <div>
-      <button type="submit" name="action" value="complete" class="btn btn-success">Mark as Incomplete</button>
+      <button type="submit" name="action" value="remove" class="btn btn-warning">Remove from To-Do List</button>
+      <button type="submit" name="action" value="incomplete" class="btn btn-dark">Mark as Incomplete</button>
       <button type="submit" name="action" value="delete" class="btn btn-danger">Delete Selected</button>
     </div>
 </form>

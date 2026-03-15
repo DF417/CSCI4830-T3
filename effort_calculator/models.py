@@ -21,6 +21,7 @@ class Tasks(models.Model):
     importance = models.PositiveSmallIntegerField(choices=CHOICES, default=1)
     estimated_duration = models.DurationField(default=timedelta(hours=1))
     completed = models.BooleanField(default=False)
+    active = models.BooleanField(default=False)
 
     @property
     def pretty_duration(self):    # time deltas don't display cleanly
@@ -52,7 +53,6 @@ class Tasks(models.Model):
             minutes = (total_seconds % 3600) // 60
             
             return f"{days}d {hours:02}:{minutes:02}"
-
 
     @property
     def urgency(self):

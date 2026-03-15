@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load django_tables2 %}
+{% block title %}My To-Do List{% endblock %}
+
+{% block content %}
+
+<h1>To-Do Today:</h1>
+<form method="post" action="{% url 'mark_complete' %}">
+    {% csrf_token %}
+    {% render_table table %}
+    <div>
+      <button type="submit" name="action" value="complete" class="btn btn-success">Mark as Complete</button>
+    </div>
+</form>
+
+{% endblock %}

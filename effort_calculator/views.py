@@ -4,7 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import F, DateTimeField, ExpressionWrapper
 from django.db.models.functions import Cast
 from django_tables2 import RequestConfig, SingleTableView
-from .tables import TasksTable, EditTable
+from .tables import TasksTable, EditTable, TodoTable
 from .forms import TaskForm
 from .models import Tasks
 
@@ -26,12 +26,22 @@ def task_overview(request):
 
     tasks = Tasks.objects.filter(completed=False)
     table = TasksTable(tasks)
-    RequestConfig(request, paginate={"per_page": 20}).configure(table)
+    RequestConfig(request, paginate={"per_page": 10}).configure(table)
 
     # TODO: give sorted "menu"
     # TODO: switch to tables2
 
     return render(request, 'task_overview.html', {'form': form, 'table': table})
+
+def task_list(request):
+    # your todo list
+    tasks = Tasks.objects.all()
+    tasks = tasks.filter(active=True)
+
+    table = TodoTable(tasks)
+
+    RequestConfig(request, paginate={"per_page": 20}).configure(table)
+    return render(request, 'task_list.html', {'table': table})
 
 def task_edit(request):
 # search and edit
@@ -52,9 +62,6 @@ def task_edit(request):
     table = EditTable(task_array)
     RequestConfig(request, paginate={"per_page": 10}).configure(table)
 
-    # TODO: mark as incomplete
-    # TODO: delete
-
     return render(request, "task_edit.html", {
         "table":table,
         "name_query":name,
@@ -70,7 +77,9 @@ def bulk_edit(request):
         
         if action == "delete":
             Tasks.objects.filter(pk__in=sel).delete()
-        elif action == "complete":
+        elif action == "remove":
+            Tasks.objects.filter(pk__in=sel).update(active=False)
+        elif action == "incomplete":
             Tasks.objects.filter(pk__in=sel).update(completed=False)
             
         return redirect('task_edit')
@@ -79,9 +88,15 @@ def mark_complete(request):
     # TODO: select all
     if request.method == "POST":
         sel = request.POST.getlist("selection") # check ids
-        Tasks.objects.filter(pk__in=sel).update(completed=True)
-        return redirect('task_overview')
+        done = Tasks.objects.filter(pk__in=sel)
+        done.update(completed=True)
+        done.update(active=False)
+        return redirect('task_list')
         
+def create_list(request):
+    tasks = Tasks.objects.filter(completed=False)
+    tasks.update(active=True)
+    return redirect('task_list')
 
 # def edit_task(request, task_id):
 #     # Edit a specific task

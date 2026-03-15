@@ -13,12 +13,12 @@
 
 <div style="height: 40px;"></div>
 
-<h1>Tasks</h1>
-<form method="post" action="{% url 'mark_complete' %}">
+<h1>Incomplete Tasks</h1>
+<form method="post" action="{% url 'create_list' %}">
     {% csrf_token %}
     {% render_table table %}
     <div>
-      <button type="submit" name="action" value="complete" class="btn btn-success">Mark as Complete</button>
+      <button type="submit" name="action" value="create" class="btn btn-primary">Create To-Do List</button>
     </div>
 </form>
 {% endblock %}
